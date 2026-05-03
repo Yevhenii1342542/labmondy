@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integration Service GUI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Integration Service</h1>
+        <section class="card">
+            <h2>Create Task</h2>
+            <form id="taskForm">
+                <label>Start<input type="number" step="any" name="start" value="0"></label>
+                <label>End<input type="number" step="any" name="end" value="3.141592653589793"></label>
+                <label>Steps<input type="number" name="steps" value="1000000"></label>
+                <label>Method
+                    <select name="method">
+                        <option value="TRAPEZOID">TRAPEZOID</option>
+                        <option value="RECTANGLE">RECTANGLE</option>
+                        <option value="SIMPSON">SIMPSON</option>
+                    </select>
+                </label>
+                <label>Mode
+                    <select name="mode">
+                        <option value="SEQUENTIAL">SEQUENTIAL</option>
+                        <option value="EXECUTOR" selected>EXECUTOR</option>
+                        <option value="FORK_JOIN">FORK_JOIN</option>
+                        <option value="BLOCKING_QUEUE">BLOCKING_QUEUE</option>
+                    </select>
+                </label>
+                <label>Function
+                    <select name="function">
+                        <option value="SIN">SIN</option>
+                        <option value="COS">COS</option>
+                        <option value="X2">X2</option>
+                        <option value="EXP">EXP</option>
+                    </select>
+                </label>
+                <button type="submit">Submit Task</button>
+            </form>
+            <div id="taskCreateResult" class="result"></div>
+        </section>
+
+        <section class="card">
+            <h2>Check Task Status</h2>
+            <form id="statusForm">
+                <label>Task ID<input type="text" name="taskId" id="statusTaskId"></label>
+                <button type="submit">Check Status</button>
+            </form>
+            <div id="taskStatusResult" class="result"></div>
+        </section>
+
+        <section class="card">
+            <h2>Benchmark</h2>
+            <label>Mode
+                <select id="benchmarkMode">
+                    <option value="SEQUENTIAL">SEQUENTIAL</option>
+                    <option value="EXECUTOR" selected>EXECUTOR</option>
+                    <option value="FORK_JOIN">FORK_JOIN</option>
+                    <option value="BLOCKING_QUEUE">BLOCKING_QUEUE</option>
+                </select>
+            </label>
+            <label>Method
+                <select id="benchmarkMethod">
+                    <option value="TRAPEZOID">TRAPEZOID</option>
+                    <option value="RECTANGLE">RECTANGLE</option>
+                    <option value="SIMPSON">SIMPSON</option>
+                </select>
+            </label>
+            <label>Function
+                <select id="benchmarkFunction">
+                    <option value="SIN">SIN</option>
+                    <option value="COS">COS</option>
+                    <option value="X2">X2</option>
+                    <option value="EXP">EXP</option>
+                </select>
+            </label>
+            <button id="startBenchmark">Start benchmark</button>
+            <button id="refreshBenchmark" disabled>Refresh status</button>
+            <div id="benchmarkResult" class="result">Нажмите кнопку, чтобы запустить замеры.</div>
+        </section>
+
+        <section class="card">
+            <h2>Usage Notes</h2>
+            <p>Перейдите на эту страницу по адресу <strong>http://localhost:8090/</strong> после запуска сервера.</p>
+            <p>POST /tasks создаёт задачу, GET /tasks/{id} показывает статус.</p>
+        </section>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
